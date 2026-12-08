@@ -1,4 +1,17 @@
 
+/*les champs invalides*/
+
+[aria-invalid="true"] {
+    border: 1px solid red;
+}
+
+small {
+    color: red;
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
 :root {
     --color-primary: #d96b9b;
     --color-primary-dark: #bd4c80;
