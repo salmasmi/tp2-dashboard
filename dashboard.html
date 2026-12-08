@@ -3,11 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
+    <title>Dashboard</title>
     <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="js/validation.js" defer></script>
 </head>
 <body>
-    
+    <header>
+        <h1>Dashboard</h1>
+        <a href="login.html">Déconnexion</a>
+    </header>
+
+    <nav>
+        <a href="dashboard.html">Acceuil</a>
+    </nav>
+
+    <main>
+
+        <!-- Cartes statistiques -->
+         <section >
+
+            <article>
+                <h2>Etudiants</h2>
+                <p>124</p>
+            </article>
+
+            <article>
+                <h2>Présence</h2>
+                <p>90%</p>
+            </article>
+
+            <article>
+                <h2>Moyenne</h2>
+                <p>13,4</p>
+            </article>
+
+            <article>
+                <h2>TP rendus</h2>
+                <p>87%</p>
+            </article>
+         </section>
+
+        <!-- Graphiques -->
+         <section>
+
+            <div>
+                <h2>Inscription par moins</h2>
+                <canvas id="graph-inscription"></canvas>
+            </div>
+
+            <div>
+                <h2>Répartition par filière</h2>
+                <canvas id="graph-filieres"></canvas>
+            </div>
+         </section>
+
+        <!-- Tableau des inscriptions -->
+
+<section class="tableau">
+
+    <h2>Les 5 dernières inscriptions</h2>
+
+    <table>
+
+        <caption>
+            Liste des cinq dernières inscriptions
+        </caption>
+
+        <thead>
+            <tr>
+                <th scope="col">Nom</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Filière</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <!-- Ajouter les 5 inscriptions ici -->
+        </tbody>
+
+    </table>
+
+</section>
+
+
+    </main>
 </body>
 </html>
