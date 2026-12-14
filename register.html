@@ -1,35 +1,46 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscription</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/validation.js" defer></script>
 </head>
 <body>
+
     <h1>Inscription</h1>
+
     <form id="inscription" novalidate>
+
         <label for="nom">Nom</label>
-        <input id="nom" name="nom" type="text"  required placeholder="Nom">
-        <small id=err-nom></small>
+        <input id="nom" name="nom" type="text"
+               autocomplete="name" required placeholder="Nom">
+        <small class="erreur" id="err-nom"></small>
 
         <label for="email">E-mail</label>
-        <input id="email" name="email" type="email" autocomplete="email" required placeholder="Email">
-        <small id=err-email></small>
+        <input id="email" name="email" type="email"
+               autocomplete="email" required placeholder="Email">
+        <small class="erreur" id="err-email"></small>
 
-        <label for="password">Mot de Passe</label>
-        <input id="password" name="password" type="password" minlength="8" required placeholder="Mot de Passe">
-        <small  id="err-password"></small>
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password"
+               minlength="8" required placeholder="Mot de passe">
+        <small class="erreur" id="err-password"></small>
 
         <label for="confirmation">Confirmer le mot de passe</label>
-        <input id="confirmation" name="confirmation" type="password"   placeholder="Confirm Password" required>
-        <small  id="err-confirmation"></small>
+        <input id="confirmation" name="confirmation"
+               type="password" required placeholder="Confirmation">
+        <small class="erreur" id="err-confirmation"></small>
 
-         <button type="submet">S'inscrire</button>
-
+        <button type="submit">S'inscrire</button>
 
     </form>
-    <p>Vous avez déjà un compte?<a href="login.html">Se connecter</a></p>
-    <script src="js/validation.js"></script>
+
+    <p>Vous avez déjà un compte ?
+        <a href="login.html">Se connecter</a>
+    </p>
+
 </body>
 </html>

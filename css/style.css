@@ -37,9 +37,9 @@
     padding: 0;
 }
 
-/* =========================================
-   3. GENERAL
-========================================= */
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     min-height: 100vh;
@@ -57,7 +57,7 @@ a:hover {
 }
 
 /* =========================================
-   4. DASHBOARD
+   3. DASHBOARD
 ========================================= */
 
 body:has(main > section) {
@@ -132,10 +132,11 @@ nav a:hover {
 
 main {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-large);
     width: 100%;
     max-width: 90rem;
+    min-width: 0;
     margin: 0 auto;
 }
 
@@ -152,12 +153,14 @@ main h2 {
 main > section:first-of-type,
 .cartes {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-medium);
+    min-width: 0;
 }
 
 main > section:first-of-type article,
 .carte {
+    min-width: 0;
     padding: var(--spacing-large);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -166,41 +169,68 @@ main > section:first-of-type article,
     box-shadow: var(--shadow-form);
 }
 
-main > section:first-of-type article h3 {
+main > section:first-of-type article h2,
+.carte h2 {
     margin-bottom: var(--spacing-small);
     color: var(--color-muted);
     font-size: 1rem;
 }
 
-main > section:first-of-type article p {
+main > section:first-of-type article p,
+.carte p {
     color: var(--color-primary-dark);
     font-size: 2rem;
     font-weight: bold;
 }
 
-/* CHARTS */
+/* =========================================
+   4. CHARTS
+========================================= */
 
 main > section:nth-of-type(2),
 .graphiques {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--spacing-medium);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-large);
+    min-width: 0;
+    align-items: stretch;
 }
 
 .graphique {
     position: relative;
-    height: 18rem;
-    padding: var(--spacing-medium);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: 22rem;
+    padding: var(--spacing-large);
+    overflow: hidden;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-medium);
     box-shadow: var(--shadow-form);
 }
 
-/* TABLE */
+.graphique h2 {
+    flex-shrink: 0;
+    margin-bottom: var(--spacing-medium);
+}
+
+.graphique canvas {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* =========================================
+   5. TABLE
+========================================= */
 
 main > section:last-of-type {
     width: 100%;
+    min-width: 0;
     overflow-x: auto;
     padding: var(--spacing-medium);
     background: var(--color-surface);
@@ -210,6 +240,7 @@ main > section:last-of-type {
 }
 
 .tableau {
+    width: 100%;
     overflow-x: auto;
 }
 
@@ -247,7 +278,7 @@ tbody tr:hover {
 }
 
 /* =========================================
-   5. INSCRIPTION & CONNEXION
+   6. INSCRIPTION & CONNEXION
 ========================================= */
 
 body:not(:has(main > section)) {
@@ -279,18 +310,6 @@ body:not(:has(main > section)) form {
     border: 1px solid var(--color-border);
     border-radius: 28px;
     box-shadow: var(--shadow-form);
-}
-
-/* INSCRIPTION */
-
-body:not(:has(main > section)) form:has(label:nth-of-type(4)) {
-    min-height: 650px;
-}
-
-/* CONNEXION */
-
-body:not(:has(main > section)) form:not(:has(label:nth-of-type(4))) {
-    min-height: 548px;
 }
 
 /* LABELS */
@@ -341,13 +360,16 @@ body:not(:has(main > section)) form input[aria-invalid="true"] {
 
 /* ERROR MESSAGES */
 
-.erreur,
-body:not(:has(main > section)) form small {
+body:not(:has(main > section)) form small.erreur {
     display: block;
     color: var(--color-error);
     font-size: 14px;
     margin-top: -12px;
     margin-bottom: 18px;
+}
+
+body:not(:has(main > section)) form small.erreur:empty {
+    display: none;
 }
 
 /* BUTTON */
@@ -373,16 +395,6 @@ body:not(:has(main > section)) form button:hover {
     transform: translateY(-2px);
 }
 
-/* FOOTER */
-
-body:not(:has(main > section)) > p {
-    position: absolute;
-    bottom: 10px;
-    left: 16px;
-    font-size: 16px;
-    line-height: 1.8;
-}
-
 /* FORM LINKS */
 
 body:not(:has(main > section)) form a {
@@ -397,6 +409,16 @@ body:not(:has(main > section)) form a:hover {
     text-decoration: underline;
 }
 
+/* FOOTER */
+
+body:not(:has(main > section)) > p {
+    position: absolute;
+    bottom: 10px;
+    left: 16px;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
 /* ACCESSIBILITY */
 
 a:focus-visible,
@@ -406,7 +428,7 @@ button:focus-visible {
 }
 
 /* =========================================
-   6. TABLET - 768px
+   7. TABLET - 768px
 ========================================= */
 
 @media (min-width: 768px) {
@@ -424,12 +446,16 @@ button:focus-visible {
 
     body:has(main > section) main > section:first-of-type,
     body:has(main > section) .cartes {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     body:has(main > section) main > section:nth-of-type(2),
     body:has(main > section) .graphiques {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body:has(main > section) .graphique {
+        height: 22rem;
     }
 
     body:not(:has(main > section)) form {
@@ -439,7 +465,7 @@ button:focus-visible {
 }
 
 /* =========================================
-   7. DESKTOP - 1024px
+   8. DESKTOP - 1024px
 ========================================= */
 
 @media (min-width: 1024px) {
@@ -471,12 +497,12 @@ button:focus-visible {
 
     body:has(main > section) main > section:first-of-type,
     body:has(main > section) .cartes {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
 /* =========================================
-   8. MOBILE - 600px
+   9. MOBILE - 600px
 ========================================= */
 
 @media (max-width: 600px) {
@@ -512,5 +538,14 @@ button:focus-visible {
 
     body:has(main > section) {
         padding: 15px;
+    }
+
+    body:has(main > section) .graphique {
+        height: 18rem;
+        padding: 12px;
+    }
+
+    table {
+        min-width: 600px;
     }
 }

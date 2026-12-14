@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="css/style.css">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
-    <script src="js/validation.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
 </head>
 <body>
     <header>
@@ -16,7 +16,7 @@
     </header>
 
     <nav>
-        <a href="dashboard.html">Acceuil</a>
+        <a href="dashboard.html">Accueil</a>
     </nav>
 
     <main>
@@ -31,7 +31,7 @@
 
             <article>
                 <h2>Présence</h2>
-                <p>90%</p>
+                <p>92%</p>
             </article>
 
             <article>
@@ -45,19 +45,21 @@
             </article>
          </section>
 
-        <!-- Graphiques -->
-         <section>
+<!-- Graphiques -->
+<section class="graphiques">
 
-            <div>
-                <h2>Inscription par moins</h2>
-                <canvas id="graph-inscription"></canvas>
-            </div>
+    <div class="graphique">
+        <h2>Inscriptions par mois</h2>
+        <canvas id="graph-inscriptions"></canvas>
+    </div>
 
-            <div>
-                <h2>Répartition par filière</h2>
-                <canvas id="graph-filieres"></canvas>
-            </div>
-         </section>
+    <div class="graphique">
+        <h2>Répartition par filière</h2>
+        <canvas id="graph-filieres"></canvas>
+    </div>
+
+</section>
+
 
         <!-- Tableau des inscriptions -->
 
@@ -126,5 +128,6 @@
 
 
     </main>
+    <script src="js/dashboard.js"></script>
 </body>
 </html>
